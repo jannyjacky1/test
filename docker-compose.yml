@@ -1,0 +1,63 @@
+services:
+  php:
+    build:
+      context: ./docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: cart_test_php
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - cart_test
+
+  nginx:
+    build:
+      context: ./docker/nginx
+    container_name: cart_test_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html:ro
+    depends_on:
+      - php
+    networks:
+      - cart_test
+
+  mysql:
+    build:
+      context: ./docker/mysql
+    container_name: cart_test_mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cart
+      MYSQL_USER: cart
+      MYSQL_PASSWORD: cart
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - cart_test
+
+volumes:
+  mysql_data:
+
+networks:
+  cart_test:
+    driver: bridge
+    # Explicit subnet: the host's default Docker address pools are exhausted.
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

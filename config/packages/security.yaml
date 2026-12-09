@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema.json
+security:
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+        main:
+            stateless: true
+            access_token:
+                token_handler: App\Security\BearerTokenHandler
+
+    access_control:
+        - { path: ^/api, roles: ROLE_API }
