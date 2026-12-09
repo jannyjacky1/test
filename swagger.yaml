@@ -68,14 +68,23 @@ paths:
                 totalCost: 3000
         '400':
           description: |
-            Некорректный запрос: отсутствуют обязательные поля или данные
-            не соответствуют схеме.
+            Некорректный запрос: отсутствуют обязательные поля, данные
+            не соответствуют схеме, промокод не подходит по датам или сумме.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '401':
-          description: Передан недействительный Bearer-токен
+          description: |
+            Передан недействительный Bearer-токен. Тело ответа содержит текст
+            ошибки, заголовок `WWW-Authenticate` описывает причину.
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Invalid credentials.
+        '404':
+          description: Товар или способ доставки не найден
           content:
             application/json:
               schema:
@@ -231,10 +240,39 @@ components:
 
     Error:
       type: object
+      description: |
+        Ответ об ошибке в формате Symfony ProblemNormalizer. Поля `class` и
+        `trace` появляются только в debug-окружении.
       required:
-        - message
+        - type
+        - title
+        - status
+        - detail
       properties:
-        message:
+        type:
+          type: string
+          description: URI типа ошибки
+          example: 'https://tools.ietf.org/html/rfc2616#section-10'
+        title:
+          type: string
+          description: Короткое описание ошибки
+          example: An error occurred
+        status:
+          type: integer
+          description: HTTP-код ответа
+          example: 404
+        detail:
           type: string
           description: Текст ошибки
-          example: Invalid request.
+          example: Товар не найден
+        class:
+          type: string
+          description: Класс исключения, только в debug-окружении
+          example: Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+        trace:
+          type: array
+          description: Трассировка, только в debug-окружении
+          items:
+            type: object
+            additionalProperties: true
+      additionalProperties: true
