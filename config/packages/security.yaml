@@ -10,4 +10,5 @@ security:
                 token_handler: App\Security\BearerTokenHandler
 
     access_control:
+        - { path: ^/api/cart/calculate$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: ROLE_API }
