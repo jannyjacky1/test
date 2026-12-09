@@ -16,7 +16,7 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<Promotion>
  */
-final class PromotionRepository extends ServiceEntityRepository
+class PromotionRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {

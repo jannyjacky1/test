@@ -20,9 +20,14 @@ class PromotionService
         $maxCategoryDiscount = 0;
 
         foreach ($cartItem->getProduct()->getCategories() as $category) {
-            $percent = $this->promotionRepository->findByCategoryRecursively($category, $date)?->getDiscount() ?? 0;
-            if ($percent > $maxCategoryDiscount) {
-                $maxCategoryDiscount = $percent;
+            if (!$category->isActive()) {
+                continue;
+            }
+
+            $promotion = $this->promotionRepository->findByCategoryRecursively($category, $date);
+
+            if (null !== $promotion && $promotion->isSuitableByDate($date)) {
+                $maxCategoryDiscount = max($maxCategoryDiscount, $promotion->getDiscount());
             }
         }
 
@@ -52,11 +57,30 @@ class PromotionService
 
     public function getAuthorizedDiscountPercent(Cart $cart): int
     {
-        return is_null($cart->getUser()) ? 0 : $this->promotionRepository->findAuthorized()?->getDiscount();
+        if (null === $cart->getUser()) {
+            return 0;
+        }
+
+        $promotion = $this->promotionRepository->findAuthorized();
+
+        if (null === $promotion || !$promotion->isSuitableByDate($cart->getDate())) {
+            return 0;
+        }
+
+        return $promotion->getDiscount();
     }
 
     public function findGift(Cart $cart): ?ProductInterface
     {
-        return $this->promotionRepository->findGiftByPrice($cart->getItemsPrice())?->getProduct();
+        $promotion = $this->promotionRepository->findGiftByPrice($cart->getItemsPrice());
+
+        if (null === $promotion
+            || !$promotion->isSuitableByDate($cart->getDate())
+            || !$promotion->isSuitableByPrice($cart->getItemsPrice())
+        ) {
+            return null;
+        }
+
+        return $promotion->getProduct();
     }
 }
