@@ -151,20 +151,17 @@ components:
           items:
             $ref: '#/components/schemas/Payment'
         deliveryCost:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Стоимость доставки
           example: 300
         productsCostWithoutDiscount:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Стоимость всех товаров без учета скидки
           example: 3000
         totalCost:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Итоговая стоимость корзины с учетом скидки и доставки
           example: 3000
@@ -189,26 +186,22 @@ components:
           description: Количество товара
           example: 2
         unitPriceWithoutDiscount:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Стоимость одной штуки без скидки
           example: 1000
         unitPriceWithDiscount:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Стоимость одной штуки со скидкой
           example: 900
         totalWithoutDiscount:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Итоговая стоимость позиции без скидки
           example: 2000
         totalWithDiscount:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Итоговая стоимость позиции со скидкой
           example: 1800
@@ -226,14 +219,12 @@ components:
           description: ID юридического лица
           example: 10
         productsCostWithoutDiscount:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Стоимость товаров без скидки
           example: 3000
         totalCost:
-          type: number
-          format: float
+          type: integer
           minimum: 0
           description: Итоговая стоимость товаров юридического лица с учетом скидки
           example: 2700

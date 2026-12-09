@@ -66,7 +66,7 @@ final class CalculateController extends AbstractController
 
             if (!isset($payments[$calculatedCartItem->getProduct()->getLegalEntityId()])) {
                 $payments[$calculatedCartItem->getProduct()->getLegalEntityId()] = new PaymentOutput(
-                    $payments[$calculatedCartItem->getProduct()->getLegalEntityId()],
+                    $calculatedCartItem->getProduct()->getLegalEntityId(),
                     0,
                     0,
                 );

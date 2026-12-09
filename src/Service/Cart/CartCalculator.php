@@ -17,9 +17,11 @@ class CartCalculator
      *
      * Дополняет каждый элемент корзины процентом скидки
      * Если товар акционный (скидка по категории), другие скидки не действуют
+     * Выбирается самая выгодная из подходящих акций категории, если их несколько
      * Если введен промокод - скидка авторизованному не действует
      * Подарок начисляется по сумме корзины без скидки
      * Доставка бесплатная по сумме корзины без скидки
+     * @throws \Exception
      */
     public function calculate(Cart $cart): CalculatedCart
     {
@@ -31,7 +33,7 @@ class CartCalculator
         $calculatedItems = [];
 
         foreach ($cart->getItems() as $item) {
-            $discountPercent = $this->promotionService->getCategoryDiscountPercent($item);
+            $discountPercent = $this->promotionService->getCategoryDiscountPercent($item, $cart->getDate());
 
             $calculatedItems[] = new CalculatedCartItem(
                 $item->getProduct(),

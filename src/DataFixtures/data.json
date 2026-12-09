@@ -1,0 +1,344 @@
+{
+    "organizations": [
+        {
+            "key": "sport_pit",
+            "name": "ООО «СпортПит»"
+        },
+        {
+            "key": "merch_league",
+            "name": "ООО «МерчЛига»"
+        }
+    ],
+    "categories": [
+        {
+            "key": "sport",
+            "name": "Спортивное питание",
+            "parent": null,
+            "active": true
+        },
+        {
+            "key": "merch",
+            "name": "Одежда и мерч",
+            "parent": null,
+            "active": true
+        },
+        {
+            "key": "accessories",
+            "name": "Аксессуары",
+            "parent": null,
+            "active": true
+        },
+        {
+            "key": "protein",
+            "name": "Протеин",
+            "parent": "sport",
+            "active": true
+        },
+        {
+            "key": "amino",
+            "name": "Аминокислоты",
+            "parent": "sport",
+            "active": true
+        },
+        {
+            "key": "vitamins",
+            "name": "Витамины и минералы",
+            "parent": "sport",
+            "active": true
+        },
+        {
+            "key": "outerwear",
+            "name": "Верхняя одежда",
+            "parent": "merch",
+            "active": true
+        },
+        {
+            "key": "sportswear",
+            "name": "Спортивная одежда",
+            "parent": "merch",
+            "active": true
+        },
+        {
+            "key": "bottles",
+            "name": "Бутылки и шейкеры",
+            "parent": "accessories",
+            "active": true
+        },
+        {
+            "key": "whey",
+            "name": "Сывороточный протеин",
+            "parent": "protein",
+            "active": true
+        },
+        {
+            "key": "isolate",
+            "name": "Изолят",
+            "parent": "protein",
+            "active": true
+        },
+        {
+            "key": "bcaa",
+            "name": "BCAA",
+            "parent": "amino",
+            "active": true
+        },
+        {
+            "key": "creatine",
+            "name": "Креатин",
+            "parent": "amino",
+            "active": true
+        },
+        {
+            "key": "tshirts",
+            "name": "Футболки",
+            "parent": "sportswear",
+            "active": true
+        },
+        {
+            "key": "hoodies",
+            "name": "Худи и толстовки",
+            "parent": "sportswear",
+            "active": true
+        }
+    ],
+    "products": [
+        {
+            "key": "whey_gold",
+            "name": "Сывороточный протеин Whey Gold 2 кг",
+            "price": 5490,
+            "organization": "sport_pit",
+            "categories": ["protein", "whey"]
+        },
+        {
+            "key": "iso_pro",
+            "name": "Изолят протеина Iso Pro 1.8 кг",
+            "price": 6990,
+            "organization": "sport_pit",
+            "categories": ["protein", "isolate"]
+        },
+        {
+            "key": "mass_gainer",
+            "name": "Гейнер Mass Gainer 3 кг",
+            "price": 4290,
+            "organization": "sport_pit",
+            "categories": ["protein"]
+        },
+        {
+            "key": "creatine",
+            "name": "Креатин моногидрат 500 г",
+            "price": 1490,
+            "organization": "sport_pit",
+            "categories": ["amino", "creatine"]
+        },
+        {
+            "key": "bcaa",
+            "name": "BCAA 2:1:1 300 г",
+            "price": 2190,
+            "organization": "sport_pit",
+            "categories": ["amino", "bcaa"]
+        },
+        {
+            "key": "l_carnitine",
+            "name": "L-карнитин 500 мл",
+            "price": 1890,
+            "organization": "sport_pit",
+            "categories": ["amino"]
+        },
+        {
+            "key": "pre_workout",
+            "name": "Предтренировочный комплекс Pre-Workout 300 г",
+            "price": 2790,
+            "organization": "sport_pit",
+            "categories": ["amino"]
+        },
+        {
+            "key": "collagen",
+            "name": "Коллаген гидролизованный 300 г",
+            "price": 1990,
+            "organization": "sport_pit",
+            "categories": ["vitamins"]
+        },
+        {
+            "key": "omega_3",
+            "name": "Омега-3 1000 мг 90 капсул",
+            "price": 1290,
+            "organization": "sport_pit",
+            "categories": ["vitamins"]
+        },
+        {
+            "key": "vitamin_d3",
+            "name": "Витамин D3 2000 МЕ 60 капсул",
+            "price": 890,
+            "organization": "sport_pit",
+            "categories": []
+        },
+        {
+            "key": "protein_bar",
+            "name": "Протеиновый батончик Cookies & Cream 60 г",
+            "price": 290,
+            "organization": "sport_pit",
+            "categories": ["protein"]
+        },
+        {
+            "key": "energy_gel",
+            "name": "Энергетический гель Citrus 40 г",
+            "price": 190,
+            "organization": "sport_pit",
+            "categories": []
+        },
+        {
+            "key": "shaker",
+            "name": "Шейкер SportPit 700 мл",
+            "price": 790,
+            "organization": "merch_league",
+            "categories": ["accessories", "bottles"]
+        },
+        {
+            "key": "tshirt",
+            "name": "Футболка SportPit Dry-Fit",
+            "price": 2490,
+            "organization": "merch_league",
+            "categories": ["merch", "sportswear", "tshirts"]
+        },
+        {
+            "key": "hoodie",
+            "name": "Худи SportPit Oversize",
+            "price": 4990,
+            "organization": "merch_league",
+            "categories": ["merch", "sportswear", "hoodies"]
+        },
+        {
+            "key": "shorts",
+            "name": "Спортивные шорты SportPit",
+            "price": 2990,
+            "organization": "merch_league",
+            "categories": ["merch", "sportswear"]
+        },
+        {
+            "key": "leggings",
+            "name": "Леггинсы SportPit Flex",
+            "price": 3490,
+            "organization": "merch_league",
+            "categories": ["merch", "sportswear"]
+        },
+        {
+            "key": "cap",
+            "name": "Кепка SportPit Classic",
+            "price": 1490,
+            "organization": "merch_league",
+            "categories": ["merch"]
+        },
+        {
+            "key": "baseball_cap",
+            "name": "Бейсболка MerchLeague",
+            "price": 1590,
+            "organization": "merch_league",
+            "categories": ["merch"]
+        },
+        {
+            "key": "backpack",
+            "name": "Рюкзак SportPit Training",
+            "price": 3990,
+            "organization": "merch_league",
+            "categories": ["merch", "accessories"]
+        },
+        {
+            "key": "shoe_bag",
+            "name": "Сумка для обуви MerchLeague",
+            "price": 1290,
+            "organization": "merch_league",
+            "categories": ["merch", "accessories"]
+        },
+        {
+            "key": "water_bottle",
+            "name": "Бутылка для воды SportPit 750 мл",
+            "price": 1190,
+            "organization": "merch_league",
+            "categories": ["accessories", "bottles"]
+        },
+        {
+            "key": "socks",
+            "name": "Носки SportPit (3 пары)",
+            "price": 990,
+            "organization": "merch_league",
+            "categories": []
+        },
+        {
+            "key": "thermo_bottle",
+            "name": "Термобутылка MerchLeague 500 мл",
+            "price": 1990,
+            "organization": "merch_league",
+            "categories": ["accessories", "bottles"]
+        },
+        {
+            "key": "wristbands",
+            "name": "Напульсники MerchLeague",
+            "price": 690,
+            "organization": "merch_league",
+            "categories": []
+        }
+    ],
+    "deliveryMethods": [
+        {
+            "name": "Стандартная доставка",
+            "price": 200,
+            "freeFrom": 3500
+        },
+        {
+            "name": "Экспресс-доставка",
+            "price": 500,
+            "freeFrom": null
+        }
+    ],
+    "promotions": [
+        {
+            "type": "category_discount",
+            "discount": 15,
+            "dateFrom": "2026-12-01",
+            "dateTo": "2026-12-31",
+            "categories": ["sport", "protein"]
+        },
+        {
+            "type": "category_discount",
+            "discount": 20,
+            "dateFrom": "2027-01-01",
+            "dateTo": "2027-01-31",
+            "categories": ["merch", "sportswear"]
+        },
+        {
+            "type": "promo_code",
+            "discount": 10,
+            "dateFrom": "2026-11-15",
+            "dateTo": "2026-12-15",
+            "minimumAmount": 3000,
+            "promoCode": "WINTER10"
+        },
+        {
+            "type": "promo_code",
+            "discount": 5,
+            "dateFrom": "2026-12-20",
+            "dateTo": "2027-01-10",
+            "minimumAmount": 5000,
+            "promoCode": "SPORT500"
+        },
+        {
+            "type": "authorized_discount",
+            "discount": 5,
+            "dateFrom": null,
+            "dateTo": null,
+            "minimumAmount": 0
+        },
+        {
+            "type": "gift",
+            "discount": 0,
+            "minimumAmount": 5000,
+            "product": "shaker"
+        },
+        {
+            "type": "gift",
+            "discount": 0,
+            "minimumAmount": 7000,
+            "product": "thermo_bottle"
+        }
+    ]
+}

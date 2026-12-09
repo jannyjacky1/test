@@ -24,7 +24,7 @@ class CalculatedCartItem extends CartItem
 
     public function getUnitPriceWithDiscount(): int
     {
-        return round(($this->discount * $this->getUnitPrice()) / 100);
+        return $this->getUnitPrice() - round(($this->discount * $this->getUnitPrice()) / 100);
     }
 
     public function getTotalPriceWithDiscount(): int
